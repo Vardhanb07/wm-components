@@ -4,3 +4,6 @@
 [submodule "logout_menu/vendor/json"]
 	path = logout_menu/vendor/json
 	url = https://github.com/nlohmann/json.git
+[submodule "app_switcher/vendor/json"]
+	path = app_switcher/vendor/json
+	url = https://github.com/nlohmann/json.git
