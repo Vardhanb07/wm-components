@@ -20,11 +20,11 @@ int main(void) {
     compositor = getEnv("XDG_SESSION_DESKTOP");
   }
   Compositor currentCompositor = Compositor::NONE;
-  if (compositor == "NIRI") {
+  if (compositor == "NIRI" || compositor == "niri") {
     currentCompositor = Compositor::NIRI;
-  } else if (compositor == "SWAY") {
+  } else if (compositor == "SWAY" || compositor == "sway") {
     currentCompositor = Compositor::SWAY;
-  } else if (compositor == "MANGO") {
+  } else if (compositor == "MANGO" || compositor == "mango") {
     currentCompositor = Compositor::MANGO;
   }
 

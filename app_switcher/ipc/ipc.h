@@ -10,7 +10,7 @@ struct Client {
   std::string appId;
   std::string title;
   int id;
-  bool isActive;
+  bool isFocused;
 };
 
 class Ipc {
