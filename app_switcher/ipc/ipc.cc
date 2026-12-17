@@ -7,14 +7,14 @@
 
 #include <memory>
 
-std::unique_ptr<Ipc> createIpc(Compositor compositor) {
+std::shared_ptr<Ipc> createIpc(Compositor compositor) {
   switch (compositor) {
   case Compositor::SWAY:
-    return std::make_unique<SwayIpc>();
+    return std::make_shared<SwayIpc>();
   case Compositor::MANGO:
-    return std::make_unique<MangoIpc>();
+    return std::make_shared<MangoIpc>();
   case Compositor::NIRI:
-    return std::make_unique<NiriIpc>();
+    return std::make_shared<NiriIpc>();
   default:
     return nullptr;
   }

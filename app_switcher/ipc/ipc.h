@@ -29,4 +29,4 @@ protected:
   Ipc() = default;
 };
 
-std::unique_ptr<Ipc> createIpc(Compositor compositor);
+std::shared_ptr<Ipc> createIpc(Compositor compositor);
