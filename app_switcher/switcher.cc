@@ -11,6 +11,7 @@
 #include "gtkmm/enums.h"
 #include "gtkmm/eventcontroller.h"
 #include "gtkmm/eventcontrollerkey.h"
+#include "gtkmm/eventcontrollermotion.h"
 #include "gtkmm/object.h"
 #include "gtkmm/stylecontext.h"
 #include "ipc.h"
@@ -50,6 +51,10 @@ Switcher::Switcher(Compositor compositor)
       selected_client_idx = i;
     }
     auto *appBox = Gtk::make_managed<AppBox>(clients[i], ipc);
+    auto motionController = Gtk::EventControllerMotion::create();
+    motionController->signal_enter().connect(
+        [this, i](double, double) { sync_selected_client_with_label(i); });
+    appBox->add_controller(motionController);
     hBox.append(*appBox);
     appBoxes.push_back(appBox);
   }
