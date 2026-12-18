@@ -20,7 +20,7 @@ AppBox::AppBox(Client client, std::shared_ptr<Ipc> ipc)
   set_focusable(true);
   auto *img = Gtk::make_managed<Gtk::Image>();
   img->set(getIcon(client.appId));
-  img->set_pixel_size(50);
+  img->set_pixel_size(60);
   append(*img);
 
   auto clickController = Gtk::GestureClick::create();
