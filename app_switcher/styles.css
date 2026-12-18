@@ -1,0 +1,53 @@
+/* Keep the outer layer-shell surface transparent so rounded corners
+   and borders on .switcher render cleanly on Wayland */
+window {
+  background-color: transparent;
+}
+
+.switcher {
+  background-color: #000000;
+  border: 1px solid #262626;
+  border-radius: 10px;
+  padding: 16px 20px;
+  min-width: 460px;
+}
+
+.app-box {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid transparent; /* prevents 1px shift when .selected adds a border */
+  background-color: transparent;
+  outline: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.app-box:focus,
+.app-box:focus-visible {
+  outline: none;
+}
+
+.app-box:hover {
+  background-color: #141414;
+}
+
+.app-box.selected {
+  background-color: #242424;
+  border-color: #3d3d3d;
+}
+
+.app-box image {
+  opacity: 0.7;
+  transition: opacity 120ms ease;
+}
+
+.app-box.selected image,
+.app-box:hover image {
+  opacity: 1.0;
+}
+
+.client-title {
+  color: #f5f5f5;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 4px;
+}

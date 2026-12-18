@@ -15,13 +15,25 @@ sources = files(
   'ipc/mango.cc',
   'ipc/niri.cc',
   'ipc/sway.cc',
+  'app_box.cc',
   'main.cc',
   'switcher.cc',
+  'utils.cc',
+)
+
+gnome = import('gnome')
+
+app_resources = gnome.compile_resources(
+  'app-switcher-resources',
+  'resources.gresource.xml',
+  source_dir: '.',
+  c_name: 'app_switcher',
 )
 
 executable(
   'vappswitcher',
   sources,
+  app_resources,
   include_directories: inc,
   dependencies: [gtk],
   install: true,

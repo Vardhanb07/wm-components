@@ -17,6 +17,7 @@
 AppBox::AppBox(Client client, std::shared_ptr<Ipc> ipc)
     : ipc(ipc), client(client) {
   set_orientation(Gtk::Orientation::VERTICAL);
+  set_focusable(true);
   auto *img = Gtk::make_managed<Gtk::Image>();
   img->set(getIcon(client.appId));
   img->set_pixel_size(50);
@@ -31,11 +32,13 @@ AppBox::AppBox(Client client, std::shared_ptr<Ipc> ipc)
   keyController->signal_key_pressed().connect(
       sigc::mem_fun(*this, &AppBox::on_key_pressed_handler), false);
   add_controller(keyController);
+
+  add_css_class("app-box");
 }
 
 AppBox::~AppBox() {}
 
-void AppBox::on_click_handler() {
+void AppBox::on_click_handler(int, double, double) {
   ipc->activateClient(client.id);
   close_root_window();
 }

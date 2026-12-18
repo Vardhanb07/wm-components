@@ -44,7 +44,7 @@ auto SwayIpc::getAllClients() -> std::vector<Client> {
   std::string stdout;
   std::string stderr;
   int exit_code = 0;
-  Glib::spawn_command_line_sync("swaymsg -t get_tree", &stdout, &stderr,
+  Glib::spawn_command_line_sync("swaymsg -rt get_tree", &stdout, &stderr,
                                 &exit_code);
   if (!stderr.empty()) {
     std::cerr << "vappswitcher: " << stderr << std::endl;
