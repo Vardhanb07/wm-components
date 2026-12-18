@@ -2,4 +2,4 @@
 - [ ] status bar
 - [x] logout menu
 - [ ] wifi manager
-- [ ] app switcher
+- [x] app switcher
